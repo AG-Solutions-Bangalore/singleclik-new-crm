@@ -39,6 +39,21 @@ import ReferralProductAdd from "@/modules/referral/pages/ReferralProductAdd";
 import ReferralProductEdit from "@/modules/referral/pages/ReferralProductEdit";
 import ReferralPointsList from "@/modules/referral/pages/ReferralPointsList";
 import ReferralClaimsList from "@/modules/referral/pages/ReferralClaimsList";
+import BlogList from "@/modules/blog/pages/BlogList";
+import BlogAdd from "@/modules/blog/pages/BlogAdd";
+import BlogEdit from "@/modules/blog/pages/BlogEdit";
+import GalleryList from "@/modules/gallery/pages/GalleryList";
+import GalleryAdd from "@/modules/gallery/pages/GalleryAdd";
+import GalleryEdit from "@/modules/gallery/pages/GalleryEdit";
+import TestimonialList from "@/modules/testimonial/pages/TestimonialList";
+import TestimonialAdd from "@/modules/testimonial/pages/TestimonialAdd";
+import TestimonialEdit from "@/modules/testimonial/pages/TestimonialEdit";
+import ClientList from "@/modules/client/pages/ClientList";
+import ClientAdd from "@/modules/client/pages/ClientAdd";
+import ClientEdit from "@/modules/client/pages/ClientEdit";
+import FaqList from "@/modules/faq/pages/FaqList";
+import FaqAdd from "@/modules/faq/pages/FaqAdd";
+import FaqEdit from "@/modules/faq/pages/FaqEdit";
 
 const App = () => {
   return (
@@ -100,6 +115,21 @@ const App = () => {
         <Route path="/add-notification" element={<AddNotification />} />
         <Route path="/edit-notification/:id" element={<EditNotification />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/blog-list" element={<BlogList />} />
+        <Route path="/add-blog" element={<BlogAdd />} />
+        <Route path="/edit-blog/:id" element={<BlogEdit />} />
+        <Route path="/gallery-list" element={<GalleryList />} />
+        <Route path="/add-gallery" element={<GalleryAdd />} />
+        <Route path="/edit-gallery/:id" element={<GalleryEdit />} />
+        <Route path="/testimonial-list" element={<TestimonialList />} />
+        <Route path="/add-testimonial" element={<TestimonialAdd />} />
+        <Route path="/edit-testimonial/:id" element={<TestimonialEdit />} />
+        <Route path="/client-list" element={<ClientList />} />
+        <Route path="/add-client" element={<ClientAdd />} />
+        <Route path="/edit-client/:id" element={<ClientEdit />} />
+        <Route path="/faq-list" element={<FaqList />} />
+        <Route path="/add-faq" element={<FaqAdd />} />
+        <Route path="/edit-faq/:id" element={<FaqEdit />} />
       </Routes>
     </>
   );

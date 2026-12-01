@@ -512,3 +512,62 @@
     color: var(--color-on-primary-container);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * CKEditor 4
+ * CKEditor 4 is loaded from the official CDN and injects its own iframe UI.
+ * Hide the EOL/security notification and align the chrome with the CRM theme.
+ * ------------------------------------------------------------------------- */
+.cke_notifications_area {
+  display: none !important;
+}
+
+.ckeditor4-shell .cke_chrome {
+  border: 1px solid var(--color-outline) !important;
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.ckeditor4-shell .cke_top {
+  background: var(--color-surface-container-low) !important;
+  border-bottom: 1px solid var(--color-outline) !important;
+  padding: 6px 8px;
+}
+
+.ckeditor4-shell .cke_bottom {
+  display: none !important;
+}
+
+.ckeditor4-shell .cke_contents {
+  border: 0 !important;
+}
+
+.ckeditor4-shell .cke_inner {
+  background: var(--color-surface-container-lowest) !important;
+}
+
+.ckeditor4-shell .cke_editable {
+  background: var(--color-surface-container-lowest) !important;
+  color: var(--color-on-surface) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ckeditor4-shell .cke_toolgroup a.cke_button {
+  border-radius: var(--radius-sm);
+}
+
+.ckeditor4-shell .cke_combo__styles,
+.ckeditor4-shell .cke_combo__format {
+  display: inline-flex;
+}
+
+.cke_dialog_background_cover {
+  z-index: 9998 !important;
+}
+
+.cke_dialog {
+  z-index: 9999 !important;
+}

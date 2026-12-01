@@ -1,6 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { X, Gift, Coins, Award } from "lucide-react";
+import {
+  X,
+  Gift,
+  Coins,
+  Award,
+  BookOpen,
+  Images,
+  Handshake,
+  MessageSquareQuote,
+  HelpCircle,
+} from "lucide-react";
 import { TbStackPop, TbCategory2 } from "react-icons/tb";
 import { CgProductHunt } from "react-icons/cg";
 import { TfiLayoutSlider } from "react-icons/tfi";
@@ -35,13 +45,28 @@ const sideItems = [
   { to: "/referral-points", label: "Referral Points", Icon: Coins },
   { to: "/referral-claims", label: "Referral Claims", Icon: Award },
   { to: "/feedback", label: "Feedback", Icon: MdOutlineFeedback },
+  { to: "/blog-list", label: "Blogs", Icon: BookOpen },
+  { to: "/gallery-list", label: "Gallery", Icon: Images },
+  { to: "/testimonial-list", label: "Testimonials", Icon: MessageSquareQuote },
+  { to: "/client-list", label: "Clients", Icon: Handshake },
+  { to: "/faq-list", label: "FAQ", Icon: HelpCircle },
   { to: "/notification", label: "Notification", Icon: IoIosNotificationsOutline },
   { to: "/settings", label: "Settings", Icon: FiSettings },
 ];
 
+let savedNavScrollTop = 0;
+
 const SideNav = ({ openSideNav, setOpenSideNav }: SideNavProps) => {
   const sidenavRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
+
+  // Restore sidebar scroll position before paint so route changes don't jump to top.
+  useLayoutEffect(() => {
+    if (navRef.current) {
+      navRef.current.scrollTop = savedNavScrollTop;
+    }
+  }, [pathname]);
 
   // close sidebar when clicking outside
   useEffect(() => {
@@ -63,6 +88,9 @@ const SideNav = ({ openSideNav, setOpenSideNav }: SideNavProps) => {
   }, [pathname, setOpenSideNav]);
 
   const handleItemClick = () => {
+    if (navRef.current) {
+      savedNavScrollTop = navRef.current.scrollTop;
+    }
     // Clear page-no from localStorage
     localStorage.removeItem("page-no");
   };
@@ -90,7 +118,14 @@ const SideNav = ({ openSideNav, setOpenSideNav }: SideNavProps) => {
       </div>
 
       {/* Navigation Links */}
-      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 py-4 scrollbar-hide">
+      <nav
+        ref={navRef}
+        aria-label="Primary"
+        onScroll={(e) => {
+          savedNavScrollTop = e.currentTarget.scrollTop;
+        }}
+        className="flex-1 overflow-y-auto px-3 py-4 scrollbar-hide"
+      >
         <div className="mb-2 px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase dark:text-slate-400">
           Navigation
         </div>
