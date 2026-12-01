@@ -122,6 +122,21 @@ const AppProvider = ({ children }: { children: ReactNode }) => {
           "/add-notification",
           "/edit-notification",
           "/settings",
+          "/blog-list",
+          "/add-blog",
+          "/edit-blog",
+          "/gallery-list",
+          "/add-gallery",
+          "/edit-gallery",
+          "/testimonial-list",
+          "/add-testimonial",
+          "/edit-testimonial",
+          "/client-list",
+          "/add-client",
+          "/edit-client",
+          "/faq-list",
+          "/add-faq",
+          "/edit-faq",
         ];
         const isAllowedPath = allowedPaths.some((path) => currentPath.startsWith(path));
         // Stay where the user is (covers refresh); only bounce unknown /
